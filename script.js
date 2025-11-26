@@ -1,6 +1,5 @@
 const diceDisplay = document.getElementById("diceDisplay");
 const diceDisplay2 = document.getElementById("diceDisplay2");
-const diceDisplay3 = document.getElementById("diceDisplay3");
 const rollButton = document.getElementById("rollButton");
 const historyList = document.getElementById("historyList");
 const noHistoryMessage = document.getElementById("noHistoryMessage");
@@ -56,7 +55,7 @@ function createDiceSVG(value) {
     `;
 }
 
-function addRollToHistory(result,result2,result3) {
+function addRollToHistory(result) {
   if (noHistoryMessage) noHistoryMessage.remove();
   const item = document.createElement("div");
   item.className =
@@ -66,7 +65,7 @@ function addRollToHistory(result,result2,result3) {
     hour: "2-digit",
     minute: "2-digit",
   });
-  item.innerHTML = `<span class="font-medium">Roll: ${result},${result2},${result3}</span><span class="text-gray-500 text-sm">${time}</span>`;
+  item.innerHTML = `<span class="font-medium">Roll: ${result},</span><span class="text-gray-500 text-sm">${time}</span>`;
   historyList.prepend(item);
   if (historyList.children > 10) historyList.lastChild.remove();
 }
@@ -74,34 +73,28 @@ function addRollToHistory(result,result2,result3) {
 function rollDice() {
   rollButton.disabled = true;
   diceDisplay.classList.add("animate-shake");
-  diceDisplay2.classList.add("animate-shake");
-  diceDisplay3.classList.add("animate-shake");
-  
+  //diceDisplay2.classList.add("animate-shake");
+
   let count = 0;
 
   const interval = setInterval(() => {
     const temp = Math.floor(Math.random() * 6) + 1;
     diceDisplay.innerHTML = createDiceSVG(temp);
-    diceDisplay2.innerHTML = createDiceSVG(temp);
-    diceDisplay3.innerHTML = createDiceSVG(temp);
+    //diceDisplay2.innerHTML = createDiceSVG(temp);
     if (++count >= 10) {
       clearInterval(interval);
       const final = Math.floor(Math.random() * 6) + 1;
       const final2 = Math.floor(Math.random() * 6) + 1;
-      const final3 = Math.floor(Math.random() * 6) + 1;
       diceDisplay.innerHTML = createDiceSVG(final);
-      diceDisplay2.innerHTML = createDiceSVG(final2);
-      diceDisplay3.innerHTML = createDiceSVG(final3);
+      //diceDisplay2.innerHTML = createDiceSVG(final2);
       diceDisplay.classList.remove("animate-shake");
-      diceDisplay2.classList.remove("animate-shake");
-      diceDisplay3.classList.remove("animate-shake");
+      //diceDisplay2.classList.remove("animate-shake");
       rollButton.disabled = false;
-      addRollToHistory(final,final2,final3);
+      addRollToHistory(final);
     }
   }, 100);
 }
 
 rollButton.addEventListener("click", rollDice);
 diceDisplay.innerHTML = createDiceSVG(1);
-diceDisplay2.innerHTML = createDiceSVG(1);
-diceDisplay3.innerHTML = createDiceSVG(1);
+//diceDisplay2.innerHTML = createDiceSVG(1);
